@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abdel MESSALTI — Portfolio Développeur Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f8f5f1;--bg2:#ffffff;--bg3:#eeeae4;
+      --text:#1a1a1c;--muted:#6e6a64;
+      --accent:#a0782a;--accent-l:#fdf3e0;
+      --green:#2d6a4f;
+      --border:rgba(0,0,0,0.09);--shadow:0 2px 18px rgba(0,0,0,.07);
+      --radius:12px;--max:1100px;
+      --fh:'Syne',sans-serif;--fb:'Outfit',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--fb);font-weight:400;line-height:1.6;overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg3)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(248,245,241,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-brand{font-family:var(--fh);font-weight:800;font-size:.95rem;letter-spacing:.04em;color:var(--text);text-decoration:none}
+    .nav-brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:1.75rem;list-style:none}
+    .nav-links a{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent)}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+    .burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+    /* LAYOUT */
+    .container{max-width:var(--max);margin:0 auto;padding:0 2rem}
+    section{padding:90px 0}
+    .section-tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+    h2.section-title{font-family:var(--fh);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;line-height:1.1;margin-bottom:.4rem}
+    .section-sub{color:var(--muted);font-size:.92rem;font-weight:300;margin-bottom:2.5rem;max-width:480px}
+    .divider{width:40px;height:2px;background:var(--accent);border-radius:2px;margin:.8rem 0 2rem}
+    /* HERO */
+    #accueil{min-height:100vh;display:flex;align-items:center;padding-top:58px;position:relative;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 65% 50%,rgba(160,120,42,.07) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 10% 80%,rgba(45,106,79,.04) 0%,transparent 50%)}
+    .eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+    .eyebrow-line{width:36px;height:1px;background:var(--accent)}
+    .eyebrow-text{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+    .hero-name{font-family:var(--fh);font-size:clamp(2.8rem,7.5vw,5.5rem);font-weight:800;line-height:.95;letter-spacing:-.02em;margin-bottom:.35rem}
+    .hero-name span{color:var(--accent)}
+    .hero-role{font-family:var(--fh);font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:400;color:var(--muted);margin-bottom:1.4rem}
+    .hero-desc{max-width:480px;font-size:.95rem;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+    .cta{display:flex;gap:.9rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.6rem;border-radius:50px;font-family:var(--fb);font-size:.82rem;font-weight:600;text-decoration:none;transition:all .22s;cursor:pointer;border:none}
+    .btn-p{background:var(--accent);color:#fff}
+    .btn-p:hover{background:#b8892e;transform:translateY(-2px);box-shadow:0 6px 20px rgba(160,120,42,.28)}
+    .btn-s{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+    .btn-s:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    .btn-g{background:var(--green);color:#fff}
+    .btn-g:hover{background:#235c43;transform:translateY(-2px)}
+    /* ABOUT */
+    .two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:start}
+    .about-text{font-size:.93rem;line-height:1.8;font-weight:300}
+    .about-text p{margin-bottom:1.1rem}
+    .about-text strong{color:var(--accent);font-weight:600}
+    .info-blocks{display:flex;flex-direction:column;gap:.9rem}
+    .info-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.4rem;box-shadow:var(--shadow)}
+    .ibt{font-family:var(--fh);font-size:.63rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem}
+    .info-row{display:flex;align-items:baseline;gap:.7rem;padding:.28rem 0;border-bottom:1px solid var(--border)}
+    .info-row:last-child{border-bottom:none}
+    .iy{font-family:var(--fh);font-size:.68rem;font-weight:700;color:var(--accent);min-width:34px}
+    .it{font-size:.82rem;color:var(--muted)}
+    /* SKILLS */
+    #competences{background:var(--bg3)}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem}
+    .skill-group{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;box-shadow:var(--shadow)}
+    .sgn{font-family:var(--fh);font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+    .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .6rem;background:var(--accent-l);border:1px solid rgba(160,120,42,.18);border-radius:50px;font-size:.7rem;font-weight:500;color:var(--text)}
+    .chip img{width:13px;height:13px;object-fit:contain}
+    /* PROJECTS */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+    .pcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;box-shadow:var(--shadow)}
+    .pcard:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(0,0,0,.1);border-color:rgba(160,120,42,.3)}
+    .card-media{width:100%;height:185px;overflow:hidden;background:var(--bg3);position:relative}
+    .card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+    .pcard:hover .card-media img{transform:scale(1.04)}
+    .card-noimg{width:100%;height:140px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+    .card-overlay{position:absolute;inset:0;background:rgba(160,120,42,0);display:flex;align-items:center;justify-content:center;transition:background .25s}
+    .pcard:hover .card-overlay{background:rgba(160,120,42,.08)}
+    .oi{opacity:0;transform:scale(.7);transition:all .25s;font-size:1.8rem}
+    .pcard:hover .oi{opacity:1;transform:scale(1)}
+    .cbody{padding:1.1rem 1.35rem 1.35rem}
+    .ctag{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem}
+    .ctitle{font-family:var(--fh);font-size:.98rem;font-weight:700;margin-bottom:.45rem;line-height:1.3}
+    .cdesc{font-size:.8rem;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:.8rem}
+    /* MODAL */
+    .mo{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);z-index:500;display:none;align-items:center;justify-content:center;padding:1.5rem}
+    .mo.open{display:flex}
+    .modal{background:var(--bg2);border-radius:16px;width:100%;max-width:820px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.18);animation:mIn .25s ease}
+    @keyframes mIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .mcl{position:absolute;top:1rem;right:1rem;z-index:10;background:var(--bg3);border:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:background .2s}
+    .mcl:hover{background:var(--border)}
+    .m-swiper{height:280px;background:var(--bg3);border-radius:16px 16px 0 0;overflow:hidden}
+    .m-swiper .swiper-slide img{width:100%;height:280px;object-fit:cover}
+    .m-swiper .swiper-pagination-bullet-active{background:var(--accent)}
+    .m-swiper .swiper-button-next,.m-swiper .swiper-button-prev{color:var(--accent)!important;background:rgba(255,255,255,.85);border-radius:50%;width:34px!important;height:34px!important}
+    .m-swiper .swiper-button-next::after,.m-swiper .swiper-button-prev::after{font-size:11px!important;font-weight:900}
+    .m-noimg{height:120px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:3rem;border-radius:16px 16px 0 0}
+    .mbody{padding:1.75rem 2rem 2rem}
+    .mtag{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+    .mtitle{font-family:var(--fh);font-size:1.4rem;font-weight:800;margin-bottom:.5rem}
+    .mdesc{font-size:.88rem;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:1.2rem}
+    .mchips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+    .mdetails{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.4rem}
+    .mdb{background:var(--bg3);border-radius:8px;padding:.85rem 1rem}
+    .mdbt{font-family:var(--fh);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+    .mdb ul{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+    .mdb li{font-size:.76rem;color:var(--muted);font-weight:300;padding-left:.7rem;position:relative}
+    .mdb li::before{content:'›';position:absolute;left:0;color:var(--accent)}
+    .mlinks{display:flex;gap:.75rem;flex-wrap:wrap}
+    .clink{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:600;color:var(--accent);text-decoration:none;padding:.55rem 1.1rem;border:1.5px solid rgba(160,120,42,.3);border-radius:50px;transition:all .2s}
+    .clink:hover{background:var(--accent-l);border-color:var(--accent)}
+    /* STAGES */
+    #stages{background:var(--bg3)}
+    .stages-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+    .scard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .sbadge{display:inline-flex;padding:.22rem .65rem;border-radius:50px;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+    .b1{background:rgba(45,106,79,.1);color:var(--green);border:1px solid rgba(45,106,79,.2)}
+    .b2{background:var(--accent-l);color:var(--accent);border:1px solid rgba(160,120,42,.2)}
+    .shdr{padding:1.35rem 1.5rem;border-bottom:1px solid var(--border)}
+    .stitle{font-family:var(--fh);font-size:1rem;font-weight:700;margin:.4rem 0 .2rem;line-height:1.3}
+    .smeta{font-size:.72rem;color:var(--muted);font-weight:300}
+    .sbody{padding:1.35rem 1.5rem}
+    .sdesc{font-size:.82rem;color:var(--muted);font-weight:300;line-height:1.65;margin-bottom:1rem}
+    .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.1rem}
+    .dbox{background:var(--bg);border-radius:8px;padding:.8rem .95rem}
+    .dbt{font-family:var(--fh);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem}
+    .dbox ul{list-style:none;display:flex;flex-direction:column;gap:.28rem}
+    .dbox li{font-size:.73rem;color:var(--muted);font-weight:300;padding-left:.65rem;position:relative}
+    .dbox li::before{content:'›';position:absolute;left:0;color:var(--accent)}
+    .slinks{display:flex;gap:.7rem;flex-wrap:wrap}
+    /* small swiper */
+    .ss{height:185px}
+    .ss .swiper-slide img{width:100%;height:185px;object-fit:cover}
+    .ss .swiper-pagination-bullet-active{background:var(--accent)}
+    .ss .swiper-button-next,.ss .swiper-button-prev{color:var(--accent)!important;width:26px!important;height:26px!important;background:rgba(255,255,255,.8);border-radius:50%}
+    .ss .swiper-button-next::after,.ss .swiper-button-prev::after{font-size:10px!important;font-weight:900}
+    /* VEILLE */
+    .vl{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+    .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+    .vc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.95rem 1.1rem;box-shadow:var(--shadow);transition:border-color .2s}
+    .vc:hover{border-color:rgba(160,120,42,.3)}
+    .vtag{display:inline-block;padding:.13rem .5rem;border-radius:50px;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem}
+    .vt-off{background:rgba(45,106,79,.1);color:var(--green)}
+    .vt-tut{background:rgba(58,130,180,.1);color:#3a82b4}
+    .vt-sec{background:rgba(180,60,60,.1);color:#b43c3c}
+    .vt-com{background:var(--accent-l);color:var(--accent)}
+    .vcn{font-family:var(--fh);font-size:.78rem;font-weight:700;margin-bottom:.25rem}
+    .vcd{font-size:.72rem;color:var(--muted);font-weight:300;line-height:1.5;margin-bottom:.4rem}
+    .vcl{font-size:.68rem;color:var(--accent);text-decoration:none}
+    .ia-intro{font-size:.83rem;color:var(--muted);font-weight:300;line-height:1.7;margin-bottom:1.2rem}
+    .ia-cards{display:flex;flex-direction:column;gap:.7rem}
+    .ia-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:.95rem 1.1rem;box-shadow:var(--shadow)}
+    .iat{font-family:var(--fh);font-size:.82rem;font-weight:700;margin-bottom:.28rem}
+    .iad{font-size:.73rem;color:var(--muted);font-weight:300;line-height:1.5;margin-bottom:.35rem}
+    .ias{font-size:.66rem;color:var(--accent)}
+    .ias a{color:var(--accent);text-decoration:none}
+    .ias a:hover{text-decoration:underline}
+    /* FOOTER */
+    footer{background:var(--text);color:#ccc;padding:2rem 0}
+    .fi{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+    .fc{font-size:.75rem;font-weight:300}
+    .fl{display:flex;gap:1.25rem}
+    .fl a{font-size:.75rem;color:#aaa;text-decoration:none;transition:color .2s}
+    .fl a:hover{color:#c8a96e}
+    /* VEILLE AXES */
+    .axes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:2.5rem}
+    .axe-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.4rem;box-shadow:var(--shadow);transition:border-color .2s,transform .2s}
+    .axe-card:hover{border-color:rgba(160,120,42,.3);transform:translateY(-3px)}
+    .axe-icon{font-size:1.6rem;margin-bottom:.6rem}
+    .axe-title{font-family:var(--fh);font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+    .axe-desc{font-size:.8rem;color:var(--muted);font-weight:300;line-height:1.6;margin-bottom:.75rem}
+    .axe-sources{display:flex;flex-wrap:wrap;gap:.35rem}
+    .axe-src{display:inline-flex;align-items:center;gap:.25rem;font-size:.65rem;font-weight:600;color:var(--accent);text-decoration:none;padding:.2rem .55rem;border:1px solid rgba(160,120,42,.25);border-radius:50px;transition:background .2s}
+    .axe-src:hover{background:var(--accent-l)}
+    .axe-tag{display:inline-block;padding:.15rem .55rem;border-radius:50px;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+    .at-dev{background:rgba(58,130,180,.1);color:#3a82b4;border:1px solid rgba(58,130,180,.2)}
+    .at-sec{background:rgba(180,60,60,.1);color:#b43c3c;border:1px solid rgba(180,60,60,.2)}
+    .at-ia{background:rgba(45,106,79,.1);color:var(--green);border:1px solid rgba(45,106,79,.2)}
+    .at-mob{background:var(--accent-l);color:var(--accent);border:1px solid rgba(160,120,42,.2)}
+    .veille-note{background:var(--bg3);border-radius:var(--radius);padding:1rem 1.4rem;font-size:.82rem;color:var(--muted);font-weight:300;line-height:1.65;margin-top:1.5rem;border-left:3px solid var(--accent)}
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .nav-links.open{display:flex;flex-direction:column;position:absolute;top:58px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:1.5rem 2rem;gap:1rem}
+      .burger{display:flex}
+      .two-col,.stages-grid,.vl{grid-template-columns:1fr;gap:2rem}
+      .projects-grid{grid-template-columns:1fr}
+      .mdetails{grid-template-columns:1fr}
+      section{padding:60px 0}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#accueil">AM<span>.</span></a>
+  <button class="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="main-nav">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#stages">Stages</a></li>
+    <li><a href="#veille">Veille</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="accueil">
+  <div class="hero-bg"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="eyebrow" data-aos="fade-right"><div class="eyebrow-line"></div><span class="eyebrow-text">Développeur Web · BTS SIO SLAM · LP MIAW</span></div>
+    <h1 class="hero-name" data-aos="fade-up" data-aos-delay="80">Abdel<br/><span>MESSALTI</span></h1>
+    <div class="hero-role" data-aos="fade-up" data-aos-delay="150">Développeur Web & Applicatif</div>
+    <p class="hero-desc" data-aos="fade-up" data-aos-delay="200">Étudiant passionné par la création de solutions concrètes. Deux stages chez Alchimis, onze projets réalisés.</p>
+    <div class="cta" data-aos="fade-up" data-aos-delay="270">
+      <a href="#projets" class="btn btn-p">Voir mes projets</a>
+      <a href="#stages" class="btn btn-s">Mes stages</a>
+      <a href="assets/cv/cvMess.pdf" target="_blank" class="btn btn-s">📄 Mon CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="container">
+    <div class="two-col">
+      <div data-aos="fade-right">
+        <div class="section-tag">01 — À propos</div>
+        <h2 class="section-title">Mon parcours</h2>
+        <div class="divider"></div>
+        <div class="about-text">
+          <p>Je m'appelle <strong>Abdel MESSALTI</strong>, développeur web issu d'un <strong>BTS SIO option SLAM</strong>, actuellement en <strong>Licence Pro MIAW</strong> à l'Université de Limoges. Ce qui m'anime : créer des solutions concrètes, du back-end au front-end.</p>
+          <p>J'ai réalisé <strong>deux stages chez Alchimis</strong>. Le second était particulièrement formateur : j'ai développé une application professionnelle complète et participé à la <strong>rédaction du cahier des charges</strong> avec mon maître de stage.</p>
+          <p>Depuis 2026, je poursuis en <strong>LP Métiers de l'Informatique — Applications Web</strong> à l'Université de Limoges. À terme, l'<strong>enseignement en informatique</strong> m'attire sincèrement — transmettre et accompagner d'autres apprenants.</p>
+        </div>
+      </div>
+      <div class="info-blocks" data-aos="fade-left" data-aos-delay="100">
+        <div class="info-block">
+          <div class="ibt">Formation</div>
+          <div class="info-row"><span class="iy">2027</span><span class="it">LP MIAW — Université de Limoges · en cours</span></div>
+          <div class="info-row"><span class="iy">2026</span><span class="it">BTS SIO SLAM — Lycée Suzanne Valadon</span></div>
+          <div class="info-row"><span class="iy">2022</span><span class="it">Bac STMG — Lycée Auguste Renoir</span></div>
+          <div class="info-row"><span class="iy">2019</span><span class="it">Brevet — Collège André Maurois</span></div>
+        </div>
+        <div class="info-block">
+          <div class="ibt">Expériences</div>
+          <div class="info-row"><span class="iy">2026</span><span class="it">Stage 2 — Alchimis · 6 semaines</span></div>
+          <div class="info-row"><span class="iy">2025</span><span class="it">Stage 1 — Alchimis · 5 semaines</span></div>
+          <div class="info-row"><span class="iy">2024</span><span class="it">Découverte métier — C&C Limoges</span></div>
+          <div class="info-row"><span class="iy">2023</span><span class="it">Service civique — Cité de l'emploi</span></div>
+        </div>
+        <div class="info-block">
+          <div class="ibt">Liens</div>
+          <div class="info-row"><span class="iy">→</span><span class="it"><a href="https://hyradrox.github.io/portfolio/" target="_blank" style="color:var(--accent);text-decoration:none;">hyradrox.github.io/portfolio</a></span></div>
+          <div class="info-row"><span class="iy">→</span><span class="it"><a href="assets/cv/cvMess.pdf" target="_blank" style="color:var(--accent);text-decoration:none;">Télécharger le CV PDF</a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="container">
+    <div class="section-tag" data-aos="fade-up">02 — Compétences</div>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="50">Stack technique</h2>
+    <div class="divider"></div>
+    <div class="skills-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="skill-group"><div class="sgn">Langages</div><div class="chips"><span class="chip"><img src="https://skillicons.dev/icons?i=php" alt="PHP"/>PHP 8</span><span class="chip"><img src="https://skillicons.dev/icons?i=cs" alt="C#"/>C#</span><span class="chip"><img src="https://skillicons.dev/icons?i=html" alt="HTML"/>HTML</span><span class="chip"><img src="https://skillicons.dev/icons?i=css" alt="CSS"/>CSS</span><span class="chip"><img src="https://skillicons.dev/icons?i=mysql" alt="SQL"/>SQL</span></div></div>
+      <div class="skill-group"><div class="sgn">Frameworks</div><div class="chips"><span class="chip"><img src="https://skillicons.dev/icons?i=symfony" alt="Symfony"/>Symfony 7</span><span class="chip">Doctrine ORM</span><span class="chip">Twig</span><span class="chip">MVC PHP</span><span class="chip">WinForms</span></div></div>
+      <div class="skill-group"><div class="sgn">Bases de données</div><div class="chips"><span class="chip">MySQL</span><span class="chip">MariaDB</span><span class="chip">SQL Server</span><span class="chip">Réplication M/S</span></div></div>
+      <div class="skill-group"><div class="sgn">Outils & Système</div><div class="chips"><span class="chip"><img src="https://skillicons.dev/icons?i=git" alt="Git"/>Git</span><span class="chip"><img src="https://skillicons.dev/icons?i=github" alt="GitHub"/>GitHub</span><span class="chip">GLPI</span><span class="chip">Linux Debian</span></div></div>
+      <div class="skill-group"><div class="sgn">Mobile</div><div class="chips"><span class="chip"><img src="https://skillicons.dev/icons?i=flutter" alt="Flutter"/>Flutter</span><span class="chip"><img src="https://skillicons.dev/icons?i=dart" alt="Dart"/>Dart</span><span class="chip">REST API</span><span class="chip">OAuth2 / JWT</span><span class="chip">Provider</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="container">
+    <div class="section-tag" data-aos="fade-up">03 — Réalisations</div>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="50">Projets</h2>
+    <p class="section-sub" data-aos="fade-up" data-aos-delay="90">Cliquez sur un projet pour voir les détails et les captures d'écran.</p>
+    <div class="divider"></div>
+    <div class="projects-grid">
+      <div class="pcard" data-aos="fade-up" onclick="openModal('karate')"><div class="card-media"><img src="assets/images/karate/preview.webp" alt="Karaté" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">C# · Desktop</div><div class="ctitle">🥋 Application Karaté</div><p class="cdesc">Gestion adhérents, ceintures, inscriptions et cotisations. Développement événementiel C# + SQL Server.</p><div class="chips"><span class="chip">C#</span><span class="chip">WinForms</span><span class="chip">SQL Server</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="60" onclick="openModal('resto')"><div class="card-media"><img src="assets/images/projetresto/1.resto.png" alt="Restaurants" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">PHP · MVC</div><div class="ctitle">🍽️ Site de Restaurants</div><p class="cdesc">Application PHP MVC pour liker/disliker des restaurants. Première implémentation stricte du pattern MVC.</p><div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">MVC</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="120" onclick="openModal('photo')"><div class="card-media"><img src="assets/images/clubphoto/preview.webp" alt="Club Photo" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">PHP · MySQL</div><div class="ctitle">📷 Club Photo</div><p class="cdesc">Gestion d'un club photo : galeries, membres, événements. Introduction à PHP et aux bases de données.</p><div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" onclick="openModal('seminaire')"><div class="card-media"><img src="assets/images/api_seminaire/preview.webp" alt="Séminaire" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">PHP · REST API</div><div class="ctitle">📡 Application Séminaire</div><p class="cdesc">Application MVC qui consomme une API REST externe. Client cURL centralisé, authentification, inscriptions.</p><div class="chips"><span class="chip">PHP MVC</span><span class="chip">REST API</span><span class="chip">cURL</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="60" onclick="openModal('jardinier')"><div class="card-media"><img src="assets/images/jardinier/img1.png" alt="Jardinier" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">Symfony 7</div><div class="ctitle">🌿 Le P'tit Jardinier</div><p class="cdesc">Devis automatisé taille de haies. Tarification dynamique (+50%, −10%), back-office admin complet.</p><div class="chips"><span class="chip">Symfony 7</span><span class="chip">Doctrine ORM</span><span class="chip">Twig</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="120" onclick="openModal('analim')"><div class="card-media"><img src="assets/images/analim/img1.png" alt="Analim" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">PHP · MVC · Semestre 3</div><div class="ctitle">🎟️ Congrès — Gestion d'activités</div><p class="cdesc">Application PHP MVC d'inscription aux activités d'un congrès. Architecture DAO, PDO préparé, sessions sécurisées.</p><div class="chips"><span class="chip">PHP MVC</span><span class="chip">MySQL</span><span class="chip">PDO</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" onclick="openModal('glpi')"><div class="card-noimg">🖥️</div><div class="cbody"><div class="ctag">Système · Réseau</div><div class="ctitle">🖥️ Inventaire GLPI</div><p class="cdesc">Agents Windows et Linux, remontée automatique du parc informatique dans GLPI.</p><div class="chips"><span class="chip">GLPI</span><span class="chip">Debian</span><span class="chip">systemd</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="120" onclick="openModal('flutter')"><div class="card-noimg">📱</div><div class="cbody"><div class="ctag">Flutter · Dart · Mobile</div><div class="ctitle">📱 Aux Claviers Citoyens</div><p class="cdesc">Application mobile Flutter — gestion de l'authentification et des utilisateurs pour une plateforme de tournois. Projet en groupe, partie Auth & Users.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">OAuth2</span><span class="chip">JWT</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="60" onclick="openModal('replication')"><div class="card-noimg">🔄</div><div class="cbody"><div class="ctag">MariaDB · Administration</div><div class="ctitle">🔄 Réplication MariaDB</div><p class="cdesc">Réplication Master/Slave entre deux serveurs Debian. Journaux binaires, SCP, synchronisation validée.</p><div class="chips"><span class="chip">MariaDB</span><span class="chip">Master/Slave</span><span class="chip">Debian</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section id="stages">
+  <div class="container">
+    <div class="section-tag" data-aos="fade-up">04 — Expériences</div>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="50">Stages</h2>
+    <p class="section-sub" data-aos="fade-up" data-aos-delay="90">Deux stages chez <strong>Alchimis</strong> — 11 semaines en conditions réelles.</p>
+    <div class="divider"></div>
+    <div class="stages-grid">
+      <!-- STAGE 2 -->
+      <div class="scard" data-aos="fade-right">
+        <div class="swiper s2sw ss">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="assets/images/stage2/img1.png" alt="Login"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage2/img2.png" alt="Journal"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage2/img3.png" alt="Visiteurs"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage2/img4.png" alt="Stats"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage2/img5.png" alt="Partenaires"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage2/img6.png" alt="Rapport"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage2/img7.png" alt="Motifs"/></div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev"></div><div class="swiper-button-next"></div>
+        </div>
+        <div class="shdr"><span class="sbadge b2">Stage 2 — 2026</span><div class="stitle">Gestion d'accueil de visiteurs</div><div class="smeta">5 janv. → 13 fév. 2026 · 6 semaines · Symfony 7</div></div>
+        <div class="sbody">
+          <p class="sdesc">Application professionnelle : enregistrement de passages, dossiers de suivi, dashboard KPI. Participation à la rédaction du cahier des charges.</p>
+          <div class="dgrid">
+            <div class="dbox"><div class="dbt">Fonctionnalités</div><ul><li>Journal filtrable</li><li>Recherche AJAX</li><li>Dossiers partagés</li><li>Dashboard + graphiques</li><li>Export Excel, backup SQL</li></ul></div>
+            <div class="dbox"><div class="dbt">Compétences</div><ul><li>Symfony 7 contexte pro</li><li>Voters (droits fins)</li><li>Rédaction CdC</li><li>Gestion des délais</li><li>Communication client</li></ul></div>
+          </div>
+          <div class="chips" style="margin-bottom:1rem"><span class="chip">Symfony 7</span><span class="chip">PHP 8</span><span class="chip">MySQL</span><span class="chip">Twig</span></div>
+          <div class="slinks">
+            <a href="https://alchimisaccueil.alwaysdata.net/" target="_blank" class="btn btn-g" style="font-size:.78rem;padding:.6rem 1.1rem">🌐 Pré-prod <span style="opacity:.7;font-size:.65rem">(admin / Admin1234)</span></a>
+            <a href="assets/docs/doc_technique_alchimis.docx" target="_blank" class="clink">📄 Documentation</a>
+          </div>
+        </div>
+      </div>
+      <!-- STAGE 1 -->
+      <div class="scard" data-aos="fade-left">
+        <div class="swiper s1sw ss">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="assets/images/stage1/Capture_dapostropheecran_2026-04-25_202150.png" alt="Stage1"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage1/Capture_dapostropheecran_2026-04-25_202228.png" alt="Stage1b"/></div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev"></div><div class="swiper-button-next"></div>
+        </div>
+        <div class="shdr"><span class="sbadge b1">Stage 1 — 2025</span><div class="stitle">Site vitrine & Inscriptions Alchimis</div><div class="smeta">26 mai → 26 juin 2025 · 5 semaines · PHP</div></div>
+        <div class="sbody">
+          <p class="sdesc">Création du site vitrine officiel + système d'inscriptions en ligne + back-office admin. De la conception à la mise en production.</p>
+          <div class="dgrid">
+            <div class="dbox"><div class="dbt">Réalisations</div><ul><li>Site vitrine PHP dynamique</li><li>Système d'inscriptions</li><li>Back-office admin</li><li>Mise en production</li></ul></div>
+            <div class="dbox"><div class="dbt">Compétences</div><ul><li>Développement autonome</li><li>Recueil du besoin</li><li>Communication client</li><li>Gestion des délais</li></ul></div>
+          </div>
+          <div class="chips"><span class="chip">PHP</span><span class="chip">HTML/CSS</span><span class="chip">MySQL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VEILLE -->
+<section id="veille">
+  <div class="container">
+    <div class="section-tag" data-aos="fade-up">05 — Veille</div>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="50">Veille informationnelle</h2>
+    <p class="section-sub" data-aos="fade-up" data-aos-delay="90">4 axes de surveillance régulière pour progresser en tant que développeur.</p>
+    <div class="divider"></div>
+
+    <div class="axes-grid" data-aos="fade-up" data-aos-delay="80">
+
+      <!-- AXE 1 : Mieux coder -->
+      <div class="axe-card">
+        <div class="axe-icon">💻</div>
+        <span class="axe-tag at-dev">Pratique dev</span>
+        <div class="axe-title">Mieux coder au quotidien</div>
+        <div class="axe-desc">Suivre les évolutions de PHP 8, les bonnes pratiques Symfony, les nouveaux composants Doctrine et les patterns d'architecture (MVC, services, DAO). Rester à jour sur les outils (Git, Composer) et les standards du métier.</div>
+        <div class="axe-sources">
+          <a class="axe-src" href="https://symfony.com/blog" target="_blank">symfony.com/blog</a>
+          <a class="axe-src" href="https://www.php.net/releases" target="_blank">php.net/releases</a>
+          <a class="axe-src" href="https://grafikart.fr" target="_blank">grafikart.fr</a>
+          <a class="axe-src" href="https://afup.org" target="_blank">afup.org</a>
+          <a class="axe-src" href="https://stackoverflow.com/questions/tagged/symfony" target="_blank">Stack Overflow</a>
+        </div>
+      </div>
+
+      <!-- AXE 2 : Cybersécurité -->
+      <div class="axe-card">
+        <div class="axe-icon">🔒</div>
+        <span class="axe-tag at-sec">Cybersécurité</span>
+        <div class="axe-title">Sécuriser ses applications</div>
+        <div class="axe-desc">Comprendre les failles web les plus courantes (OWASP Top 10 : injections SQL, XSS, CSRF…) pour ne pas les reproduire. Suivre les actualités sur les vulnérabilités et les bonnes pratiques : mots de passe hashés, requêtes préparées, validation des entrées.</div>
+        <div class="axe-sources">
+          <a class="axe-src" href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a>
+          <a class="axe-src" href="https://www.cert.ssi.gouv.fr/" target="_blank">CERT-FR</a>
+          <a class="axe-src" href="https://portswigger.net/web-security" target="_blank">PortSwigger</a>
+          <a class="axe-src" href="https://haveibeenpwned.com/" target="_blank">HaveIBeenPwned</a>
+        </div>
+      </div>
+
+      <!-- AXE 3 : Intelligence artificielle -->
+      <div class="axe-card">
+        <div class="axe-icon">🤖</div>
+        <span class="axe-tag at-ia">Intelligence artificielle</span>
+        <div class="axe-title">L'IA au service du développeur</div>
+        <div class="axe-desc">L'IA générative (Copilot, Claude, ChatGPT) change la pratique du développement. Je surveille son évolution, ses usages concrets (complétion, débogage, explication de code) et ses limites. Selon GitHub, les devs qui utilisent Copilot finissent leurs tâches 55 % plus vite.</div>
+        <div class="axe-sources">
+          <a class="axe-src" href="https://github.blog/2022-09-07-research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/" target="_blank">GitHub Research 2022</a>
+          <a class="axe-src" href="https://survey.stackoverflow.co/2024/ai" target="_blank">SO Survey 2024</a>
+          <a class="axe-src" href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/unleashing-developer-productivity-with-generative-ai" target="_blank">McKinsey Digital</a>
+          <a class="axe-src" href="https://www.anthropic.com/" target="_blank">Anthropic</a>
+        </div>
+      </div>
+
+      <!-- AXE 4 : Dev mobile -->
+      <div class="axe-card">
+        <div class="axe-icon">📱</div>
+        <span class="axe-tag at-mob">Dev mobile</span>
+        <div class="axe-title">Développement mobile & Flutter</div>
+        <div class="axe-desc">Suite au projet Aux Claviers Citoyens en Flutter, je surveille l'évolution de ce framework cross-platform (iOS/Android depuis une seule base de code Dart). Suivi des nouvelles versions, des packages populaires (Dio, Provider, Riverpod) et des bonnes pratiques.</div>
+        <div class="axe-sources">
+          <a class="axe-src" href="https://docs.flutter.dev/release/release-notes" target="_blank">Flutter Releases</a>
+          <a class="axe-src" href="https://pub.dev" target="_blank">pub.dev</a>
+          <a class="axe-src" href="https://medium.com/flutter" target="_blank">Flutter Medium</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="veille-note" data-aos="fade-up">
+      <strong style="color:var(--accent)">Comment je fais ma veille ?</strong> — Abonnements RSS aux blogs officiels, alertes Google sur les mots-clés (vulnérabilité PHP, Symfony release, Flutter update), lecture hebdomadaire de Stack Overflow et participation à des forums francophones (AFUP, Discord dev).
+      L'objectif n'est pas de tout lire mais de rester <em>conscient</em> des évolutions importantes pour pouvoir les intégrer au bon moment.
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container"><div class="fi"><div class="fc">© 2027 Abdel MESSALTI · Développeur Web</div><div class="fl"><a href="assets/cv/cvMess.pdf" target="_blank">📄 CV</a><a href="https://hyradrox.github.io/portfolio/" target="_blank">GitHub Pages</a></div></div></div>
+</footer>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="cmo(event)">
+  <div class="modal" id="modal">
+    <button class="mcl" onclick="closeModal()">✕</button>
+    <div id="mmedia"></div>
+    <div class="mbody">
+      <div id="mtag" class="mtag"></div>
+      <div id="mtitle" class="mtitle"></div>
+      <p id="mdesc" class="mdesc"></p>
+      <div id="mchips" class="mchips"></div>
+      <div id="mdetails" class="mdetails"></div>
+      <div id="mlinks" class="mlinks"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.min.js"></script>
+<script>
+AOS.init({duration:550,once:true,offset:50});
+// stage swipers
+document.querySelectorAll('.ss').forEach(el=>{new Swiper(el,{loop:true,pagination:{el:el.querySelector('.swiper-pagination'),clickable:true},navigation:{nextEl:el.querySelector('.swiper-button-next'),prevEl:el.querySelector('.swiper-button-prev')},autoplay:{delay:3500,disableOnInteraction:true}})});
+// project data
+const P={
+  karate:{tag:'C# · Windows Forms · SQL Server',title:'🥋 Application Karaté',desc:"Application desktop pour gérer les adhérents, ceintures, inscriptions et cotisations d'un club de karaté. Introduction au développement événementiel C# avec SQL Server.",chips:['C#','Windows Forms','SQL Server'],images:['assets/images/karate/preview.webp','assets/images/karate/preview_(1).webp','assets/images/karate/preview_(2).webp','assets/images/karate/preview_(3).webp'],details:[{t:'Fonctionnalités',i:['Gestion des adhérents','Suivi des ceintures','Inscriptions aux cours','Gestion cotisations','Interface WinForms']},{t:'Apprentissages',i:['Programmation événementielle','Connexion BDD locale','Architecture en couches','Requêtes SQL Server']}],links:[]},
+  resto:{tag:'PHP · Architecture MVC · MySQL',title:'🍽️ Site de Restaurants',desc:'Application PHP en architecture MVC permettant de liker ou disliker des restaurants. Séparation stricte Modèle / Vue / Contrôleur, données dynamiques via MySQL.',chips:['PHP','MySQL','MVC'],images:['assets/images/projetresto/1.resto.png','assets/images/projetresto/2.resto.png','assets/images/projetresto/3.resto.png','assets/images/projetresto/4.resto.png','assets/images/projetresto/5.resto.png','assets/images/projetresto/6.resto.png'],details:[{t:'Fonctionnalités',i:['Like / Dislike restaurants','Affichage dynamique','Gestion de session','CRUD base de données']},{t:'Architecture',i:['Contrôleur frontal','Modèles PHP','Vues séparées','Routage manuel']}],links:[]},
+  photo:{tag:'PHP · MySQL · Initiation',title:'📷 Club Photo',desc:"Découverte de PHP et MySQL à travers la gestion d'un club photo : galeries, membres, événements. Premier contact concret avec les bases de données relationnelles.",chips:['PHP','MySQL'],images:['assets/images/clubphoto/preview.webp','assets/images/clubphoto/preview_(1).webp','assets/images/clubphoto/preview_(2).webp','assets/images/clubphoto/preview_(3).webp','assets/images/clubphoto/preview_(4).webp'],details:[{t:'Fonctionnalités',i:['Galeries photos','Gestion des membres','Événements du club','CRUD complet']},{t:'Apprentissages',i:['PHP procédural','Requêtes MySQL','Formulaires HTML','Sessions utilisateur']}],links:[]},
+  seminaire:{tag:'PHP MVC · REST API · cURL',title:'📡 Application Séminaire',desc:'Application PHP MVC qui consomme une API REST externe pour gérer les inscriptions à des conférences. Client cURL centralisé, authentification, filtres par séminaire.',chips:['PHP MVC','REST API','cURL','JSON'],images:['assets/images/api_seminaire/preview.webp','assets/images/api_seminaire/preview_(1).webp','assets/images/api_seminaire/preview_(5).webp'],details:[{t:'Endpoints API',i:['POST /connexion','GET /seminaires','POST /conferences','POST /inscription']},{t:'Contrôleurs MVC',i:['AuthController','ConferenceController','InscriptionController','ApiClient.php centralisé']}],links:[]},
+  jardinier:{tag:'Symfony 7 · Doctrine ORM · PHP 8',title:"🌿 Le P'tit Jardinier",desc:"Application de devis pour taille de haies. Tarification dynamique : +50% si hauteur > 1,5m, −10% pour les entreprises. Back-office admin avec gestion des haies, catégories et clients.",chips:['Symfony 7','PHP 8','Doctrine ORM','Twig','MySQL'],images:['assets/images/jardinier/img1.png','assets/images/jardinier/img2.png','assets/images/jardinier/img3.png','assets/images/jardinier/img4.png','assets/images/jardinier/img5.png'],details:[{t:'Règles métier',i:['Prix = prix/m × longueur','Hauteur > 1,5m → ×1,5','Entreprise → ×0,9 (−10%)','CSRF sur toutes les actions']},{t:'Entités Doctrine',i:['Client (Particulier/Entreprise)','Haie (code, nom, prix/m)','Catégorie de haie','Devis + Tailler']}],links:[]},
+  analim:{tag:'PHP · MVC · MySQL · PDO',title:'🎟️ Congrès — Gestion d\'activités',desc:'Application web PHP MVC pour gérer les inscriptions aux activités d\'un congrès. Les congressistes peuvent s\'inscrire, annuler et consulter leurs participations. Architecture MVC avec DAO, PDO préparé et sessions sécurisées.',chips:['PHP MVC','MySQL','PDO','Sessions PHP','password_hash'],images:['assets/images/analim/img1.png','assets/images/analim/img2.png','assets/images/analim/img3.png','assets/images/analim/img4.png'],details:[{t:'Fonctionnalités',i:["Inscription/désinscription aux activités","Gestion des activités (CRUD admin)","Mes inscriptions par congressiste","Flash messages succès/erreur","Authentification sécurisée"]},{t:'Architecture MVC',i:['Routeur frontal index.php','Contrôleurs dédiés par domaine','Modèles + DAO (pattern DAO)','Vues PHP séparées + layout','PDO avec requêtes préparées']}],links:['<a href="assets/docs/doc_analim.docx" target="_blank" class="clink">📄 Documentation technique →</a>']},
+  glpi:{tag:'GLPI · Linux Debian · Windows',title:'🖥️ Inventaire GLPI',desc:"Déploiement d'un inventaire réseau avec GLPI. Agents sur Windows (installeur .exe) et Linux Debian (script Perl + systemd). Remontée automatique du parc informatique.",chips:['GLPI','Linux Debian','Windows','Perl','systemd'],images:[],details:[{t:'Agent Windows',i:['Installeur .exe','Configuration URL serveur GLPI','Force inventory via localhost:62354','Vérification journaux']},{t:'Agent Linux',i:['Script Perl installation','Service systemd','Fichier /etc/glpi-agent/conf.d','Debug mode console']}],links:['<a href="assets/docs/Documentation_Agent_linux_GLPI.docx" target="_blank" class="clink">📄 Doc Linux →</a>','<a href="assets/docs/Documentation_Agent_windows_GLPI.docx" target="_blank" class="clink">📄 Doc Windows →</a>']},
+  flutter:{tag:'Flutter · Dart · Mobile · S4',title:'📱 Aux Claviers Citoyens',desc:"Application mobile développée en Flutter dans le cadre d'un projet de groupe. Ma mission portait sur la partie authentification et gestion des utilisateurs : connexion, inscription, récupération du profil, modification des infos et du mot de passe. Communication avec une API REST via des tokens OAuth2 Bearer (JWT). Projet 'Aux Claviers Citoyens' — plateforme de gestion de tournois.",chips:['Flutter','Dart','OAuth2','JWT','REST API','HTTP Dio','Provider'],images:[],details:[{t:'Ma partie (Auth & Users)',i:['Écran de connexion (POST /login)','Inscription (POST /register)','Profil utilisateur (GET /me)','Modification email/nom (PATCH /users/:id)','Changement de mot de passe','Stockage token Bearer en session']},{t:'Architecture & contexte',i:['Projet de groupe (4 développeurs)','Widget stateful / stateless','Gestion état avec Provider','Appels HTTP via package Dio','Décoration des requêtes avec Bearer token','Autres modules : tournois, équipes, matchs']}],links:[]},
+  replication:{tag:'MariaDB · Réplication · Debian',title:'🔄 Réplication MariaDB',desc:'Réplication Master/Slave MariaDB entre deux serveurs Debian. Journaux binaires, utilisateur dédié, transfert SCP et synchronisation en temps réel. Validé par tests INSERT/SELECT.',chips:['MariaDB','Master/Slave','Debian','SCP','SQL'],images:[],details:[{t:'Étapes Master',i:['Activation journaux binaires','Création user replica','FLUSH TABLES WITH READ LOCK','Position log notée']},{t:'Étapes Slave',i:['Installation MariaDB','Import dump SQL','CHANGE MASTER TO','START SLAVE + validation']}],links:['<a href="assets/docs/Documentation_duplication_donnees.docx" target="_blank" class="clink">📄 Documentation →</a>']}
+};
+let mSw=null;
+function openModal(k){
+  const p=P[k];
+  document.getElementById('mtag').textContent=p.tag;
+  document.getElementById('mtitle').textContent=p.title;
+  document.getElementById('mdesc').textContent=p.desc;
+  document.getElementById('mchips').innerHTML=p.chips.map(c=>`<span class="chip">${c}</span>`).join('');
+  document.getElementById('mdetails').innerHTML=p.details.map(d=>`<div class="mdb"><div class="mdbt">${d.t}</div><ul>${d.i.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('mlinks').innerHTML=p.links.join('');
+  if(mSw){mSw.destroy(true,true);mSw=null;}
+  const me=document.getElementById('mmedia');
+  if(p.images&&p.images.length>0){
+    me.innerHTML=`<div class="swiper m-swiper"><div class="swiper-wrapper">${p.images.map(img=>`<div class="swiper-slide"><img src="${img}" alt="" loading="lazy"/></div>`).join('')}</div><div class="swiper-pagination"></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div>`;
+    me.querySelector('.m-swiper').style.cssText='height:280px;background:var(--bg3);border-radius:16px 16px 0 0;overflow:hidden';
+    me.querySelectorAll('.swiper-slide img').forEach(i=>{i.style.cssText='width:100%;height:280px;object-fit:cover'});
+    mSw=new Swiper(me.querySelector('.swiper'),{loop:p.images.length>1,pagination:{el:me.querySelector('.swiper-pagination'),clickable:true},navigation:{nextEl:me.querySelector('.swiper-button-next'),prevEl:me.querySelector('.swiper-button-prev')}});
+  }else{
+    me.innerHTML=`<div style="height:110px;background:var(--bg3);border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;font-size:3rem">${p.title.split(' ')[0]}</div>`;
+  }
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';if(mSw){mSw.destroy(true,true);mSw=null;}}
+function cmo(e){if(e.target===document.getElementById('mo'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function toggleNav(){document.getElementById('main-nav').classList.toggle('open');}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('main-nav').classList.remove('open')));
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-80)c=s.id;});nls.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c);});});
+</script>
+</body>
+</html>
