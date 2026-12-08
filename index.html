@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Abdel MESSALTI — Portfolio Développeur Web</title>
+  <title>Abdelrahim MESSALTI · Portfolio Développeur Web</title>
+  <meta name="description" content="Portfolio d'Abdelrahim MESSALTI, étudiant en informatique (BTS SIO SLAM, Licence Pro MIAW) à Limoges. Développement web PHP / Symfony, deux stages chez Alchimis. Recherche de stage."/>
+  <meta name="theme-color" content="#f8f5f1"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Abdelrahim MESSALTI · Développeur web"/>
+  <meta property="og:description" content="Projets PHP / Symfony / Flutter, deux stages chez Alchimis. Recherche de stage en développement web."/>
+  <meta property="og:image" content="https://hyradrox.github.io/portfolio/assets/og.png"/>
+  <meta property="og:url" content="https://hyradrox.github.io/portfolio/"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1e2e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='%23c8a96e'%3EAM%3C/text%3E%3C/svg%3E"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
@@ -188,6 +197,17 @@
     .at-ia{background:rgba(45,106,79,.1);color:var(--green);border:1px solid rgba(45,106,79,.2)}
     .at-mob{background:var(--accent-l);color:var(--accent);border:1px solid rgba(160,120,42,.2)}
     .veille-note{background:var(--bg3);border-radius:var(--radius);padding:1rem 1.4rem;font-size:.82rem;color:var(--muted);font-weight:300;line-height:1.65;margin-top:1.5rem;border-left:3px solid var(--accent)}
+    /* DISPONIBILITÉ + CONTACT */
+    .avail{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:600;color:var(--green);background:rgba(45,106,79,.08);border:1px solid rgba(45,106,79,.22);border-radius:50px;padding:.4rem 1rem;margin-bottom:1.4rem}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(45,106,79,.18)}
+    #contact{background:var(--bg3)}
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem}
+    .ccard{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem;box-shadow:var(--shadow);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+    .ccard:hover{border-color:rgba(160,120,42,.4);transform:translateY(-3px)}
+    .ccard .ci{font-size:1.4rem;margin-bottom:.4rem}
+    .ccard .cl{font-family:var(--fh);font-size:.63rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+    .ccard .cv{font-size:.9rem;font-weight:500;word-break:break-word}
+    .pcard:focus-visible,.btn:focus-visible,.clink:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     /* RESPONSIVE */
     @media(max-width:768px){
       .nav-links{display:none}
@@ -204,13 +224,14 @@
 
 <nav>
   <a class="nav-brand" href="#accueil">AM<span>.</span></a>
-  <button class="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <button class="burger" onclick="toggleNav()" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="main-nav">
     <li><a href="#accueil">Accueil</a></li>
     <li><a href="#apropos">À propos</a></li>
     <li><a href="#projets">Projets</a></li>
     <li><a href="#stages">Stages</a></li>
     <li><a href="#veille">Veille</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -219,12 +240,14 @@
   <div class="hero-bg"></div>
   <div class="container" style="position:relative;z-index:1">
     <div class="eyebrow" data-aos="fade-right"><div class="eyebrow-line"></div><span class="eyebrow-text">Développeur Web · BTS SIO SLAM · LP MIAW</span></div>
-    <h1 class="hero-name" data-aos="fade-up" data-aos-delay="80">Abdel<br/><span>MESSALTI</span></h1>
+    <h1 class="hero-name" data-aos="fade-up" data-aos-delay="80">Abdelrahim<br/><span>MESSALTI</span></h1>
     <div class="hero-role" data-aos="fade-up" data-aos-delay="150">Développeur Web & Applicatif</div>
-    <p class="hero-desc" data-aos="fade-up" data-aos-delay="200">Étudiant passionné par la création de solutions concrètes. Deux stages chez Alchimis, onze projets réalisés.</p>
+    <p class="hero-desc" data-aos="fade-up" data-aos-delay="200">Étudiant en informatique, je crée des solutions concrètes, du back-end au front-end. Deux stages chez Alchimis et neuf projets réalisés.</p>
+    <div class="avail" data-aos="fade-up" data-aos-delay="230"><span class="dot"></span>Recherche de stage en développement web et applicatif</div>
     <div class="cta" data-aos="fade-up" data-aos-delay="270">
       <a href="#projets" class="btn btn-p">Voir mes projets</a>
       <a href="#stages" class="btn btn-s">Mes stages</a>
+      <a href="#contact" class="btn btn-s">✉️ Me contacter</a>
       <a href="assets/cv/cvMess.pdf" target="_blank" class="btn btn-s">📄 Mon CV</a>
     </div>
   </div>
@@ -239,7 +262,7 @@
         <h2 class="section-title">Mon parcours</h2>
         <div class="divider"></div>
         <div class="about-text">
-          <p>Je m'appelle <strong>Abdel MESSALTI</strong>, développeur web issu d'un <strong>BTS SIO option SLAM</strong>, actuellement en <strong>Licence Pro MIAW</strong> à l'Université de Limoges. Ce qui m'anime : créer des solutions concrètes, du back-end au front-end.</p>
+          <p>Je m'appelle <strong>Abdelrahim MESSALTI</strong>, développeur web issu d'un <strong>BTS SIO option SLAM</strong>, actuellement en <strong>Licence Pro MIAW</strong> à l'Université de Limoges. Ce qui m'anime : créer des solutions concrètes, du back-end au front-end.</p>
           <p>J'ai réalisé <strong>deux stages chez Alchimis</strong>. Le second était particulièrement formateur : j'ai développé une application professionnelle complète et participé à la <strong>rédaction du cahier des charges</strong> avec mon maître de stage.</p>
           <p>Depuis 2026, je poursuis en <strong>LP Métiers de l'Informatique — Applications Web</strong> à l'Université de Limoges. À terme, l'<strong>enseignement en informatique</strong> m'attire sincèrement — transmettre et accompagner d'autres apprenants.</p>
         </div>
@@ -299,9 +322,9 @@
       <div class="pcard" data-aos="fade-up" onclick="openModal('seminaire')"><div class="card-media"><img src="assets/images/api_seminaire/preview.webp" alt="Séminaire" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">PHP · REST API</div><div class="ctitle">📡 Application Séminaire</div><p class="cdesc">Application MVC qui consomme une API REST externe. Client cURL centralisé, authentification, inscriptions.</p><div class="chips"><span class="chip">PHP MVC</span><span class="chip">REST API</span><span class="chip">cURL</span></div></div></div>
       <div class="pcard" data-aos="fade-up" data-aos-delay="60" onclick="openModal('jardinier')"><div class="card-media"><img src="assets/images/jardinier/img1.png" alt="Jardinier" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">Symfony 7</div><div class="ctitle">🌿 Le P'tit Jardinier</div><p class="cdesc">Devis automatisé taille de haies. Tarification dynamique (+50%, −10%), back-office admin complet.</p><div class="chips"><span class="chip">Symfony 7</span><span class="chip">Doctrine ORM</span><span class="chip">Twig</span></div></div></div>
       <div class="pcard" data-aos="fade-up" data-aos-delay="120" onclick="openModal('analim')"><div class="card-media"><img src="assets/images/analim/img1.png" alt="Analim" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">PHP · MVC · Semestre 3</div><div class="ctitle">🎟️ Congrès — Gestion d'activités</div><p class="cdesc">Application PHP MVC d'inscription aux activités d'un congrès. Architecture DAO, PDO préparé, sessions sécurisées.</p><div class="chips"><span class="chip">PHP MVC</span><span class="chip">MySQL</span><span class="chip">PDO</span></div></div></div>
-      <div class="pcard" data-aos="fade-up" onclick="openModal('glpi')"><div class="card-noimg">🖥️</div><div class="cbody"><div class="ctag">Système · Réseau</div><div class="ctitle">🖥️ Inventaire GLPI</div><p class="cdesc">Agents Windows et Linux, remontée automatique du parc informatique dans GLPI.</p><div class="chips"><span class="chip">GLPI</span><span class="chip">Debian</span><span class="chip">systemd</span></div></div></div>
-      <div class="pcard" data-aos="fade-up" data-aos-delay="120" onclick="openModal('flutter')"><div class="card-noimg">📱</div><div class="cbody"><div class="ctag">Flutter · Dart · Mobile</div><div class="ctitle">📱 Aux Claviers Citoyens</div><p class="cdesc">Application mobile Flutter — gestion de l'authentification et des utilisateurs pour une plateforme de tournois. Projet en groupe, partie Auth & Users.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">OAuth2</span><span class="chip">JWT</span></div></div></div>
-      <div class="pcard" data-aos="fade-up" data-aos-delay="60" onclick="openModal('replication')"><div class="card-noimg">🔄</div><div class="cbody"><div class="ctag">MariaDB · Administration</div><div class="ctitle">🔄 Réplication MariaDB</div><p class="cdesc">Réplication Master/Slave entre deux serveurs Debian. Journaux binaires, SCP, synchronisation validée.</p><div class="chips"><span class="chip">MariaDB</span><span class="chip">Master/Slave</span><span class="chip">Debian</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" onclick="openModal('glpi')"><div class="card-media"><img src="assets/images/glpi/thumb.png" alt="Schéma de l'inventaire GLPI" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">Système · Réseau</div><div class="ctitle">🖥️ Inventaire GLPI</div><p class="cdesc">Agents Windows et Linux, remontée automatique du parc informatique dans GLPI.</p><div class="chips"><span class="chip">GLPI</span><span class="chip">Debian</span><span class="chip">systemd</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="120" onclick="openModal('flutter')"><div class="card-media"><img src="assets/images/flutter/thumb.png" alt="Schéma de l'authentification Flutter" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">Flutter · Dart · Mobile</div><div class="ctitle">📱 Aux Claviers Citoyens</div><p class="cdesc">Application mobile Flutter — gestion de l'authentification et des utilisateurs pour une plateforme de tournois. Projet en groupe, partie Auth & Users.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">OAuth2</span><span class="chip">JWT</span></div></div></div>
+      <div class="pcard" data-aos="fade-up" data-aos-delay="60" onclick="openModal('replication')"><div class="card-media"><img src="assets/images/replication/thumb.png" alt="Schéma de la réplication MariaDB" loading="lazy"/><div class="card-overlay"><span class="oi">🔍</span></div></div><div class="cbody"><div class="ctag">MariaDB · Administration</div><div class="ctitle">🔄 Réplication MariaDB</div><p class="cdesc">Réplication Master/Slave entre deux serveurs Debian. Journaux binaires, SCP, synchronisation validée.</p><div class="chips"><span class="chip">MariaDB</span><span class="chip">Master/Slave</span><span class="chip">Debian</span></div></div></div>
     </div>
   </div>
 </section>
@@ -347,8 +370,8 @@
       <div class="scard" data-aos="fade-left">
         <div class="swiper s1sw ss">
           <div class="swiper-wrapper">
-            <div class="swiper-slide"><img src="assets/images/stage1/Capture_dapostropheecran_2026-04-25_202150.png" alt="Stage1"/></div>
-            <div class="swiper-slide"><img src="assets/images/stage1/Capture_dapostropheecran_2026-04-25_202228.png" alt="Stage1b"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage1/img1.png" alt="Stage1"/></div>
+            <div class="swiper-slide"><img src="assets/images/stage1/img2.png" alt="Stage1b"/></div>
           </div>
           <div class="swiper-pagination"></div>
           <div class="swiper-button-prev"></div><div class="swiper-button-next"></div>
@@ -443,14 +466,31 @@
   </div>
 </section>
 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-tag" data-aos="fade-up">06 — Contact</div>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="50">Travaillons ensemble</h2>
+    <p class="section-sub" data-aos="fade-up" data-aos-delay="90">Je recherche un stage en développement web et applicatif. N'hésitez pas à m'écrire ou à m'appeler.</p>
+    <div class="divider"></div>
+    <div class="contact-grid" data-aos="fade-up" data-aos-delay="100">
+      <a class="ccard" href="mailto:delssalti87@gmail.com"><div class="ci">✉️</div><div class="cl">Email</div><div class="cv">delssalti87@gmail.com</div></a>
+      <a class="ccard" href="tel:+33601684705"><div class="ci">📞</div><div class="cl">Téléphone</div><div class="cv">06 01 68 47 05</div></a>
+      <a class="ccard" href="https://github.com/Hyradrox" target="_blank" rel="noopener"><div class="ci">💻</div><div class="cl">GitHub</div><div class="cv">github.com/Hyradrox</div></a>
+      <a class="ccard" href="assets/cv/cvMess.pdf" target="_blank"><div class="ci">📄</div><div class="cl">CV</div><div class="cv">Télécharger le PDF</div></a>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);font-weight:300">Limoges (87) · Licence Pro MIAW, Université de Limoges</p>
+  </div>
+</section>
+
 <footer>
-  <div class="container"><div class="fi"><div class="fc">© 2027 Abdel MESSALTI · Développeur Web</div><div class="fl"><a href="assets/cv/cvMess.pdf" target="_blank">📄 CV</a><a href="https://hyradrox.github.io/portfolio/" target="_blank">GitHub Pages</a></div></div></div>
+  <div class="container"><div class="fi"><div class="fc">© 2026 Abdelrahim MESSALTI · Développeur Web</div><div class="fl"><a href="assets/cv/cvMess.pdf" target="_blank">📄 CV</a><a href="https://github.com/Hyradrox" target="_blank" rel="noopener">GitHub</a></div></div></div>
 </footer>
 
 <!-- MODAL -->
-<div class="mo" id="mo" onclick="cmo(event)">
+<div class="mo" id="mo" onclick="cmo(event)" role="dialog" aria-modal="true" aria-label="Détail du projet">
   <div class="modal" id="modal">
-    <button class="mcl" onclick="closeModal()">✕</button>
+    <button class="mcl" onclick="closeModal()" aria-label="Fermer">✕</button>
     <div id="mmedia"></div>
     <div class="mbody">
       <div id="mtag" class="mtag"></div>
@@ -477,9 +517,9 @@ const P={
   seminaire:{tag:'PHP MVC · REST API · cURL',title:'📡 Application Séminaire',desc:'Application PHP MVC qui consomme une API REST externe pour gérer les inscriptions à des conférences. Client cURL centralisé, authentification, filtres par séminaire.',chips:['PHP MVC','REST API','cURL','JSON'],images:['assets/images/api_seminaire/preview.webp','assets/images/api_seminaire/preview_(1).webp','assets/images/api_seminaire/preview_(5).webp'],details:[{t:'Endpoints API',i:['POST /connexion','GET /seminaires','POST /conferences','POST /inscription']},{t:'Contrôleurs MVC',i:['AuthController','ConferenceController','InscriptionController','ApiClient.php centralisé']}],links:[]},
   jardinier:{tag:'Symfony 7 · Doctrine ORM · PHP 8',title:"🌿 Le P'tit Jardinier",desc:"Application de devis pour taille de haies. Tarification dynamique : +50% si hauteur > 1,5m, −10% pour les entreprises. Back-office admin avec gestion des haies, catégories et clients.",chips:['Symfony 7','PHP 8','Doctrine ORM','Twig','MySQL'],images:['assets/images/jardinier/img1.png','assets/images/jardinier/img2.png','assets/images/jardinier/img3.png','assets/images/jardinier/img4.png','assets/images/jardinier/img5.png'],details:[{t:'Règles métier',i:['Prix = prix/m × longueur','Hauteur > 1,5m → ×1,5','Entreprise → ×0,9 (−10%)','CSRF sur toutes les actions']},{t:'Entités Doctrine',i:['Client (Particulier/Entreprise)','Haie (code, nom, prix/m)','Catégorie de haie','Devis + Tailler']}],links:[]},
   analim:{tag:'PHP · MVC · MySQL · PDO',title:'🎟️ Congrès — Gestion d\'activités',desc:'Application web PHP MVC pour gérer les inscriptions aux activités d\'un congrès. Les congressistes peuvent s\'inscrire, annuler et consulter leurs participations. Architecture MVC avec DAO, PDO préparé et sessions sécurisées.',chips:['PHP MVC','MySQL','PDO','Sessions PHP','password_hash'],images:['assets/images/analim/img1.png','assets/images/analim/img2.png','assets/images/analim/img3.png','assets/images/analim/img4.png'],details:[{t:'Fonctionnalités',i:["Inscription/désinscription aux activités","Gestion des activités (CRUD admin)","Mes inscriptions par congressiste","Flash messages succès/erreur","Authentification sécurisée"]},{t:'Architecture MVC',i:['Routeur frontal index.php','Contrôleurs dédiés par domaine','Modèles + DAO (pattern DAO)','Vues PHP séparées + layout','PDO avec requêtes préparées']}],links:['<a href="assets/docs/doc_analim.docx" target="_blank" class="clink">📄 Documentation technique →</a>']},
-  glpi:{tag:'GLPI · Linux Debian · Windows',title:'🖥️ Inventaire GLPI',desc:"Déploiement d'un inventaire réseau avec GLPI. Agents sur Windows (installeur .exe) et Linux Debian (script Perl + systemd). Remontée automatique du parc informatique.",chips:['GLPI','Linux Debian','Windows','Perl','systemd'],images:[],details:[{t:'Agent Windows',i:['Installeur .exe','Configuration URL serveur GLPI','Force inventory via localhost:62354','Vérification journaux']},{t:'Agent Linux',i:['Script Perl installation','Service systemd','Fichier /etc/glpi-agent/conf.d','Debug mode console']}],links:['<a href="assets/docs/Documentation_Agent_linux_GLPI.docx" target="_blank" class="clink">📄 Doc Linux →</a>','<a href="assets/docs/Documentation_Agent_windows_GLPI.docx" target="_blank" class="clink">📄 Doc Windows →</a>']},
-  flutter:{tag:'Flutter · Dart · Mobile · S4',title:'📱 Aux Claviers Citoyens',desc:"Application mobile développée en Flutter dans le cadre d'un projet de groupe. Ma mission portait sur la partie authentification et gestion des utilisateurs : connexion, inscription, récupération du profil, modification des infos et du mot de passe. Communication avec une API REST via des tokens OAuth2 Bearer (JWT). Projet 'Aux Claviers Citoyens' — plateforme de gestion de tournois.",chips:['Flutter','Dart','OAuth2','JWT','REST API','HTTP Dio','Provider'],images:[],details:[{t:'Ma partie (Auth & Users)',i:['Écran de connexion (POST /login)','Inscription (POST /register)','Profil utilisateur (GET /me)','Modification email/nom (PATCH /users/:id)','Changement de mot de passe','Stockage token Bearer en session']},{t:'Architecture & contexte',i:['Projet de groupe (4 développeurs)','Widget stateful / stateless','Gestion état avec Provider','Appels HTTP via package Dio','Décoration des requêtes avec Bearer token','Autres modules : tournois, équipes, matchs']}],links:[]},
-  replication:{tag:'MariaDB · Réplication · Debian',title:'🔄 Réplication MariaDB',desc:'Réplication Master/Slave MariaDB entre deux serveurs Debian. Journaux binaires, utilisateur dédié, transfert SCP et synchronisation en temps réel. Validé par tests INSERT/SELECT.',chips:['MariaDB','Master/Slave','Debian','SCP','SQL'],images:[],details:[{t:'Étapes Master',i:['Activation journaux binaires','Création user replica','FLUSH TABLES WITH READ LOCK','Position log notée']},{t:'Étapes Slave',i:['Installation MariaDB','Import dump SQL','CHANGE MASTER TO','START SLAVE + validation']}],links:['<a href="assets/docs/Documentation_duplication_donnees.docx" target="_blank" class="clink">📄 Documentation →</a>']}
+  glpi:{tag:'GLPI · Linux Debian · Windows',title:'🖥️ Inventaire GLPI',desc:"Déploiement d'un inventaire réseau avec GLPI. Agents sur Windows (installeur .exe) et Linux Debian (script Perl + systemd). Remontée automatique du parc informatique.",chips:['GLPI','Linux Debian','Windows','Perl','systemd'],images:['assets/images/glpi/schema.png'],details:[{t:'Agent Windows',i:['Installeur .exe','Configuration URL serveur GLPI','Force inventory via localhost:62354','Vérification journaux']},{t:'Agent Linux',i:['Script Perl installation','Service systemd','Fichier /etc/glpi-agent/conf.d','Debug mode console']}],links:['<a href="assets/docs/Documentation_Agent_linux_GLPI.docx" target="_blank" class="clink">📄 Doc Linux →</a>','<a href="assets/docs/Documentation_Agent_windows_GLPI.docx" target="_blank" class="clink">📄 Doc Windows →</a>']},
+  flutter:{tag:'Flutter · Dart · Mobile · S4',title:'📱 Aux Claviers Citoyens',desc:"Application mobile développée en Flutter dans le cadre d'un projet de groupe. Ma mission portait sur la partie authentification et gestion des utilisateurs : connexion, inscription, récupération du profil, modification des infos et du mot de passe. Communication avec une API REST via des tokens OAuth2 Bearer (JWT). Projet 'Aux Claviers Citoyens' — plateforme de gestion de tournois.",chips:['Flutter','Dart','OAuth2','JWT','REST API','HTTP Dio','Provider'],images:['assets/images/flutter/schema.png'],details:[{t:'Ma partie (Auth & Users)',i:['Écran de connexion (POST /login)','Inscription (POST /register)','Profil utilisateur (GET /me)','Modification email/nom (PATCH /users/:id)','Changement de mot de passe','Stockage token Bearer en session']},{t:'Architecture & contexte',i:['Projet de groupe (4 développeurs)','Widget stateful / stateless','Gestion état avec Provider','Appels HTTP via package Dio','Décoration des requêtes avec Bearer token','Autres modules : tournois, équipes, matchs']}],links:[]},
+  replication:{tag:'MariaDB · Réplication · Debian',title:'🔄 Réplication MariaDB',desc:'Réplication Master/Slave MariaDB entre deux serveurs Debian. Journaux binaires, utilisateur dédié, transfert SCP et synchronisation en temps réel. Validé par tests INSERT/SELECT.',chips:['MariaDB','Master/Slave','Debian','SCP','SQL'],images:['assets/images/replication/schema.png'],details:[{t:'Étapes Master',i:['Activation journaux binaires','Création user replica','FLUSH TABLES WITH READ LOCK','Position log notée']},{t:'Étapes Slave',i:['Installation MariaDB','Import dump SQL','CHANGE MASTER TO','START SLAVE + validation']}],links:['<a href="assets/docs/Documentation_duplication_donnees.docx" target="_blank" class="clink">📄 Documentation →</a>']}
 };
 let mSw=null;
 function openModal(k){
@@ -493,9 +533,9 @@ function openModal(k){
   if(mSw){mSw.destroy(true,true);mSw=null;}
   const me=document.getElementById('mmedia');
   if(p.images&&p.images.length>0){
-    me.innerHTML=`<div class="swiper m-swiper"><div class="swiper-wrapper">${p.images.map(img=>`<div class="swiper-slide"><img src="${img}" alt="" loading="lazy"/></div>`).join('')}</div><div class="swiper-pagination"></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div>`;
+    me.innerHTML=`<div class="swiper m-swiper"><div class="swiper-wrapper">${p.images.map(img=>`<div class="swiper-slide"><img src="${img}" alt="${p.title.replace(/"/g,'')} - capture ${p.images.indexOf(img)+1}" loading="lazy"/></div>`).join('')}</div><div class="swiper-pagination"></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div>`;
     me.querySelector('.m-swiper').style.cssText='height:280px;background:var(--bg3);border-radius:16px 16px 0 0;overflow:hidden';
-    me.querySelectorAll('.swiper-slide img').forEach(i=>{i.style.cssText='width:100%;height:280px;object-fit:cover'});
+    me.querySelectorAll('.swiper-slide img').forEach(i=>{const d=/schema/.test(i.getAttribute('src'));i.style.cssText='width:100%;height:280px;object-fit:'+(d?'contain;background:#f8f5f1':'cover');});
     mSw=new Swiper(me.querySelector('.swiper'),{loop:p.images.length>1,pagination:{el:me.querySelector('.swiper-pagination'),clickable:true},navigation:{nextEl:me.querySelector('.swiper-button-next'),prevEl:me.querySelector('.swiper-button-prev')}});
   }else{
     me.innerHTML=`<div style="height:110px;background:var(--bg3);border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;font-size:3rem">${p.title.split(' ')[0]}</div>`;
@@ -506,6 +546,7 @@ function openModal(k){
 function closeModal(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';if(mSw){mSw.destroy(true,true);mSw=null;}}
 function cmo(e){if(e.target===document.getElementById('mo'))closeModal();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.querySelectorAll('.pcard').forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});});
 function toggleNav(){document.getElementById('main-nav').classList.toggle('open');}
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('main-nav').classList.remove('open')));
 const secs=document.querySelectorAll('section[id]');

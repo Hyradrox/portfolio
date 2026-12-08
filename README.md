@@ -1,24 +1,19 @@
-# Portfolio — Abdel MESSALTI · BTS SIO SLAM
+# Portfolio · Abdelrahim MESSALTI
+
+Étudiant en informatique (BTS SIO option SLAM, Licence Pro MIAW), à la recherche d'un stage en développement web et applicatif.
+
+Site : https://hyradrox.github.io/portfolio/
 
 ## Structure
 ```
 portfolio/
-├── index.html              ← Page principale (toutes les sections)
+├── index.html            Page unique (accueil, à propos, compétences, projets, stages, veille, contact)
 └── assets/
-    ├── images/             ← Screenshots par projet
-    │   ├── karate/
-    │   ├── clubphoto/
-    │   ├── api_seminaire/
-    │   ├── projetresto/
-    │   └── stage1/
-    ├── docs/               ← Documentations techniques
-    │   ├── doc_analim.pdf
-    │   └── doc_technique_alchimis.docx
-    └── cv/
-        └── cvMess.pdf
+    ├── cv/cvMess.pdf     CV (une page A4)
+    ├── og.png            Image d'aperçu pour le partage du lien
+    ├── docs/             Documentations techniques (Alchimis, Congrès, GLPI, réplication MariaDB)
+    └── images/           Captures et schémas, un dossier par projet
 ```
 
-## À compléter avant de pousser
-- `assets/docs/doc_analim.pdf` — à placer manuellement
-- `assets/docs/doc_technique_alchimis.docx` — à placer manuellement
-- `assets/cv/cvMess.pdf` — à placer manuellement
+## Technologies
+HTML, CSS, JavaScript, Swiper 11 (diaporamas), AOS (animations), polices Google Fonts (Syne, Outfit). Hébergé avec GitHub Pages.
